@@ -1,0 +1,38 @@
+body {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+body.light {
+    --bg: #f5f5f5;
+    --text: #222;
+    --link: #1d5fa8;
+}
+
+body.dark {
+    --bg: #1b1e23;
+    --text: #e6e8eb;
+    --link: #7db7ff;
+}
+
+body.blue {
+    --bg: #e8f1fb;
+    --text: #0d2a4a;
+    --link: #0b5cad;
+}
+
+a {
+    color: var(--link);
+}
+
+.inline {
+    display: inline;
+}
+
+.error {
+    color: crimson;
+}

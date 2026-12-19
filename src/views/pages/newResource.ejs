@@ -1,0 +1,15 @@
+<h2>Dodaj zasób</h2>
+
+<% if (typeof error !== "undefined") { %>
+    <p class="error"><%= error %></p>
+<% } %>
+
+<form action="/resources/new" method="post">
+    <label for="name">Nazwa:</label><br />
+    <input type="text" name="name" id="name" required /><br />
+
+    <label for="description">Opis:</label><br />
+    <textarea name="description" id="description" rows="5" cols="40"></textarea><br />
+
+    <button type="submit">Dodaj</button>
+</form>

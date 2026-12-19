@@ -1,0 +1,11 @@
+<h2>Zasoby</h2>
+
+<% if (resources.length === 0) { %>
+    <p>Brak zasobów. <% if (!user) { %>Zaloguj się, aby dodać pierwszy.<% } %></p>
+<% } else { %>
+    <ul>
+        <% resources.forEach(resource => { %>
+            <li><a href="/resources/<%= resource._id %>"><%= resource.name %></a></li>
+        <% }); %>
+    </ul>
+<% } %>

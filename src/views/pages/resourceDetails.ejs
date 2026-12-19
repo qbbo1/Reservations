@@ -1,0 +1,38 @@
+<h2><%= resource.name %></h2>
+<% if (resource.description) { %>
+    <p><%= resource.description %></p>
+<% } %>
+
+<h3>Rezerwacje</h3>
+<% if (reservations.length === 0) { %>
+    <p>Brak rezerwacji – zasób jest wolny.</p>
+<% } else { %>
+    <ul>
+        <% reservations.forEach((reservation, number) => { %>
+            <li>Rezerwacja <%= number + 1 %>: <%= formatDate(reservation.start) %> do <%= formatDate(reservation.end) %> (<%= reservation.name %>)</li>
+        <% }); %>
+    </ul>
+<% } %>
+
+<h3>Zarezerwuj</h3>
+
+<% errors.forEach(e => { %>
+    <p class="error"><%= e %></p>
+<% }); %>
+
+<form action="/resources/<%= resource._id %>/reservations" method="post">
+    <% if (user) { %>
+        <p>Rezerwujesz jako <%= user.username %></p>
+    <% } else { %>
+        <input name="name" placeholder="imię i nazwisko" value="<%= form.name %>" required>
+        <input name="email" type="email" placeholder="e-mail" value="<%= form.email %>" required>
+        <br />
+    <% } %>
+
+    <label for="start">Od:</label>
+    <input type="datetime-local" name="start" id="start" value="<%= form.start %>" required />
+    <label for="end">Do:</label>
+    <input type="datetime-local" name="end" id="end" value="<%= form.end %>" required />
+    <br />
+    <button type="submit">Zarezerwuj</button>
+</form>

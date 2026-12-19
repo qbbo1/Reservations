@@ -1,0 +1,31 @@
+<header>
+    <h1>Rezerwacja zasobów</h1>
+    <nav>
+        <a href="/">Zasoby</a> |
+        <% if (user) { %>
+            <a href="/resources/new">Dodaj zasób</a> |
+        <% } %>
+        <a href="/about">O serwisie</a> |
+        <% if (user) { %>
+            Zalogowany: <strong><%= user.username %></strong>
+            <form action="/logout" method="post" class="inline">
+                <button type="submit">Wyloguj</button>
+            </form>
+        <% } else { %>
+            <a href="/login">Zaloguj się</a> |
+            <a href="/register">Załóż konto</a>
+        <% } %>
+    </nav>
+
+    <form action="/theme" method="post" class="inline">
+        <input type="hidden" name="returnTo" value="<%= currentPath %>" />
+        <label for="theme">Motyw:</label>
+        <select name="theme" id="theme" onchange="this.form.submit()">
+            <% Object.keys(themes).forEach(key => { %>
+                <option value="<%= key %>" <%= key === theme ? "selected" : "" %>><%= themes[key] %></option>
+            <% }); %>
+        </select>
+        <noscript><button type="submit">Zmień</button></noscript>
+    </form>
+    <hr />
+</header>
